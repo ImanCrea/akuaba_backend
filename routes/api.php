@@ -17,4 +17,7 @@ use App\Http\Controllers\AuthController;
 
 require __DIR__ . '/auth/auth.php';
 require __DIR__ . '/employee/employee.php';
+require __DIR__ . '/visit/visit.php';
+require __DIR__ . '/visit/visit-type.php';
+require __DIR__ . '/department/department.php';
 

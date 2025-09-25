@@ -48,6 +48,42 @@ class EmployeeController extends Controller
     }
 
     /**
+     * Display the specified employee.
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function getAnEmployee(int $id): JsonResponse {
+        $employee = Employee::find($id);
+        if(!$employee) {
+            return response()->json([
+                'status' => 'failed',
+                'message' => 'Employee not found'
+            ], 404);
+        }
+
+        $obj = new stdClass();
+        $position = $employee->position()->first()?->title;
+        $obj->id = $employee->id;
+        $obj->first_name = $employee->first_name;
+        $obj->last_name = $employee->last_name;
+        $obj->phone_number = $employee->phone_number;
+        $obj->email = $employee->email;
+        $obj->position_id = $employee->position_id;
+        $obj->position_title = $position;
+        $obj->gender = $employee->gender;
+        $obj->birth_date = $employee->birth_date;
+        $obj->hire_date = $employee->hire_date;
+        $obj->user_id = $employee->user_id;
+        $obj->photo = $employee->photo ? asset('storage/' . $employee->photo) : null;
+        $employeeData = $obj;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $employeeData,
+        ]);
+    }
+
+    /**
      * Store a newly created employee in storage.
      * @param CreateEmployeeRequest $request
      * @return JsonResponse
@@ -142,7 +178,7 @@ class EmployeeController extends Controller
         }
         return response()->json([
             'status' => 'success',
-            'message' => 'Employees deleted successfully',
+            'message' => 'Employee(s) deleted successfully',
         ]);
     }
 }

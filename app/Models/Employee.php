@@ -29,4 +29,8 @@ class Employee extends Model {
     public function position() {
         return $this->belongsTo(Position::class);
     }
+
+    public function visits() {
+        return $this->belongsToMany(Visit::class);
+    }
 }

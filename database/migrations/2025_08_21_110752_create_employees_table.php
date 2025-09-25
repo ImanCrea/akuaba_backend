@@ -20,8 +20,8 @@ return new class extends Migration
             $table->string('email')->unique()->nullable();
             $table->foreignId('position_id')->constrained()->cascadeOnDelete();
             $table->string('gender')->nullable();
-            $table->date('birth_date')->nullable();
-            $table->date('hire_date')->nullable();
+            $table->timestamp('birth_date')->nullable();
+            $table->timestamp('hire_date')->nullable();
             $table->timestamps();
         });
     }
